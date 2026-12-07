@@ -18,7 +18,7 @@
 :root[data-theme=light]{color-scheme:light}
 :root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
-html{scroll-padding-top:24px}
+html{scroll-padding-top:24px;-webkit-text-size-adjust:100%;text-size-adjust:100%}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,-apple-system,"Segoe UI",Arial,sans-serif;overflow-x:clip}
 img{max-width:100%}
 a{color:inherit}
@@ -86,6 +86,7 @@ footer{color:var(--soft);font-size:15px;border-top:1px solid var(--line)}
 footer p{margin:0}
 @media(min-width:900px){.grid{grid-template-columns:minmax(300px,360px) minmax(0,1fr);align-items:start}.form{grid-column:1;grid-row:1;position:sticky;top:20px}.view{grid-column:2;grid-row:1}.pane{grid-template-columns:minmax(0,1.3fr) minmax(0,1fr)}.cols{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
 @media(max-width:600px){.top .wrap{align-items:flex-start}.chip img{width:40px;height:40px}.btn{flex:1 1 auto}}
+@media(max-width:360px){.band{padding-inline:12px}.mail{padding-inline:10px}.form{padding:16px}}
 @media(prefers-reduced-motion:no-preference){.compose{transition:box-shadow .3s}.compose.flash{box-shadow:0 0 0 4px rgba(197,32,43,.35)}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
@@ -266,6 +267,7 @@ const nb = s => esc(s).replace(/ /g, '&nbsp;');
 const tel = p => { const d = String(p).replace(/[^\d+]/g, ''); if (d.startsWith('+')) return '+' + d.slice(1).replace(/\+/g, ''); if (d.startsWith('0')) return '+27' + d.slice(1); return d; };
 const local = k => LOCAL_BASE ? LOCAL_BASE + FILES[k][0] : PROD + FILES[k][1];
 const prod = k => PROD + FILES[k][1];
+const TSA = '-webkit-text-size-adjust:100%;-ms-text-size-adjust:100%;text-size-adjust:100%;';
 const SIG = (v, img) => {
   const c = [];
   if (v.phone) c.push(['PHONE', 'T', `<a href="tel:${esc(tel(v.phone))}" style="color:#555555;text-decoration:none;">${nb(v.phone)}</a>`]);
@@ -273,31 +275,31 @@ const SIG = (v, img) => {
   if (v.email) c.push(['EMAIL', 'E', `<a href="mailto:${esc(v.email)}" style="color:#555555;text-decoration:none;">${esc(v.email)}</a>`]);
   const contact = c.map((r, i) => `
               <!-- ${r[0]} -->
-              <tr><td style="padding:${i ? 0 : 6}px 0 0;font-family:${F};font-size:13px;line-height:19px;color:#555555;"><b style="color:#121010;">${r[1]}</b>&nbsp;&nbsp;${r[2]}</td></tr>`).join('');
-  return `<table role="presentation" border="0" cellspacing="0" cellpadding="0" width="478" style="width:478px;border-collapse:collapse;mso-table-lspace:0pt;mso-table-rspace:0pt;">${v.signoff ? `
+              <tr><td style="padding:${i ? 0 : 6}px 0 0;font-family:${F};font-size:13px;line-height:19px;color:#555555;word-break:break-word;${TSA}"><b style="color:#121010;">${r[1]}</b>&nbsp;&nbsp;${r[2]}</td></tr>`).join('');
+  return `<table role="presentation" border="0" cellspacing="0" cellpadding="0" width="478" style="max-width:100%;display:block;border-collapse:collapse;mso-table-lspace:0pt;mso-table-rspace:0pt;${TSA}">${v.signoff ? `
   <tr>
-    <td style="padding:0;font-family:${F};font-size:11pt;line-height:1.4;color:#242424;">${esc(v.signoff)}</td>
+    <td style="padding:0;font-family:${F};font-size:11pt;line-height:1.4;color:#242424;${TSA}">${esc(v.signoff)}</td>
   </tr>` : ''}
   <!-- NAME -->
   <tr>
-    <td style="padding:0;font-family:'Bradley Hand ITC','Bradley Hand',cursive;font-size:14pt;line-height:1.35;font-weight:bold;font-style:italic;color:#000000;">${esc(v.name)}</td>
+    <td style="padding:0;font-family:'Bradley Hand ITC','Bradley Hand',cursive;font-size:14pt;line-height:1.35;font-weight:bold;font-style:italic;color:#000000;${TSA}">${esc(v.name)}</td>
   </tr>${v.title ? `
   <!-- TITLE -->
   <tr>
-    <td style="padding:2px 0 0;font-family:${F};font-size:13px;line-height:18px;color:#6B6B6B;">${esc(v.title)}</td>
+    <td style="padding:2px 0 0;font-family:${F};font-size:13px;line-height:18px;color:#6B6B6B;${TSA}">${esc(v.title)}</td>
   </tr>` : ''}
   <tr>
     <td style="padding:14px 0 0;">
       <table role="presentation" border="0" cellspacing="0" cellpadding="0" style="border-collapse:collapse;">
         <tr>
-          <td width="132" valign="middle" style="width:132px;padding:0;vertical-align:middle;">
-            <a href="${SITE}" style="text-decoration:none;"><img src="${img(v.xmas ? 'xmas' : 'logo')}" width="132" height="132" alt="${v.xmas ? 'Sancert festive logo' : 'Sancert - Global ISO Certification Services'}" style="display:block;width:132px;height:132px;border:0;font-family:${F};font-size:14px;font-weight:bold;color:#C5202B;"></a>
+          <td width="120" valign="middle" style="width:120px;padding:0;vertical-align:middle;">
+            <a href="${SITE}" style="text-decoration:none;"><img src="${img(v.xmas ? 'xmas' : 'logo')}" width="120" height="120" alt="${v.xmas ? 'Sancert festive logo' : 'Sancert - Global ISO Certification Services'}" style="display:block;width:120px;height:120px;border:0;font-family:${F};font-size:14px;font-weight:bold;color:#C5202B;"></a>
           </td>
-          <td width="16" style="width:16px;padding:0;font-size:0;line-height:0;">&nbsp;</td>
-          <td width="330" valign="middle" style="width:330px;padding:0;vertical-align:middle;">
+          <td width="14" style="width:14px;padding:0;font-size:0;line-height:0;">&nbsp;</td>
+          <td valign="middle" style="padding:0;vertical-align:middle;">
             <table role="presentation" border="0" cellspacing="0" cellpadding="0" style="border-collapse:collapse;">
-              <tr><td style="padding:0 0 2px;font-family:${F};font-size:10px;line-height:14px;letter-spacing:1px;font-weight:bold;color:#121010;">GLOBAL ISO CERTIFICATION SERVICES</td></tr>
-              <tr><td style="padding:0;font-family:${F};font-size:16px;line-height:22px;font-weight:bold;"><a href="${SITE}" style="color:#C5202B;text-decoration:none;">www.sancert.global</a></td></tr>${contact}
+              <tr><td style="padding:0 0 2px;font-family:${F};font-size:10px;line-height:14px;letter-spacing:1px;font-weight:bold;color:#121010;${TSA}">GLOBAL ISO CERTIFICATION SERVICES</td></tr>
+              <tr><td style="padding:0;font-family:${F};font-size:16px;line-height:22px;font-weight:bold;${TSA}"><a href="${SITE}" style="color:#C5202B;text-decoration:none;">www.sancert.global</a></td></tr>${contact}
             </table>
           </td>
         </tr>
@@ -307,12 +309,12 @@ const SIG = (v, img) => {
   <!-- FESTIVE START -->
   <tr>
     <td style="padding:14px 0 0;">
-      <table role="presentation" border="0" cellspacing="0" cellpadding="0" width="478" style="width:478px;border-collapse:collapse;">
+      <table role="presentation" border="0" cellspacing="0" cellpadding="0" width="100%" style="width:100%;border-collapse:collapse;">
         <tr>
-          <td bgcolor="#FCEDEE" style="padding:10px 14px 11px;background-color:#FCEDEE;border-left:4px solid #C5202B;font-family:${F};">
-            <p style="margin:0 0 3px;font-family:${F};font-size:10px;line-height:14px;letter-spacing:1px;font-weight:bold;color:#C5202B;">FESTIVE SEASON CLOSURE</p>
-            <p style="margin:0;font-family:${F};font-size:13px;line-height:19px;color:#242424;">Our offices will be closed from <b>11&nbsp;December&nbsp;2026</b> to&nbsp;<b>4&nbsp;January&nbsp;2027</b>.</p>
-            <p style="margin:4px 0 0;font-family:${F};font-size:12px;line-height:17px;font-style:italic;color:#555555;">Wishing you a safe and happy festive season!</p>
+          <td bgcolor="#FCEDEE" style="padding:11px 14px 12px;background-color:#FCEDEE;border-radius:6px;font-family:${F};${TSA}">
+            <p style="margin:0 0 4px;font-family:${F};font-size:10px;line-height:14px;letter-spacing:1px;font-weight:bold;color:#C5202B;${TSA}">FESTIVE SEASON CLOSURE</p>
+            <p style="margin:0;font-family:${F};font-size:13px;line-height:19px;color:#242424;${TSA}">Our offices will be closed from <b>11&nbsp;December&nbsp;2026</b> to&nbsp;<b>4&nbsp;January&nbsp;2027</b>.</p>
+            <p style="margin:2px 0 0;font-family:${F};font-size:13px;line-height:19px;font-style:italic;color:#555555;${TSA}">Wishing you a safe and happy festive season!</p>
           </td>
         </tr>
       </table>
@@ -321,9 +323,9 @@ const SIG = (v, img) => {
   <!-- FESTIVE END -->` : ''}
   <tr>
     <td style="padding:16px 0 0;">
-      <table role="presentation" border="0" cellspacing="0" cellpadding="0" width="478" style="width:478px;border-collapse:collapse;">
-        <tr><td style="padding:10px 0 0;border-top:1px solid #E5E5E5;font-family:${F};font-size:10px;line-height:15px;font-style:italic;color:#6B6B6B;">This email and any files transmitted with it are confidential and intended solely for the use of the individual or entity to whom they are addressed. Please notify the sender immediately by e-mail if you have received this e-mail by mistake and delete this e-mail from your system. If you are not the intended recipient you are notified that disclosing, copying, distributing or taking any action in reliance on the contents of this information is strictly prohibited.</td></tr>
-        <tr><td style="padding:6px 0 0;font-family:${F};font-size:12px;line-height:17px;font-weight:bold;font-style:italic;color:#188A12;">Please consider the environment before printing this email. &#127793;</td></tr>
+      <table role="presentation" border="0" cellspacing="0" cellpadding="0" width="100%" style="width:100%;border-collapse:collapse;">
+        <tr><td style="padding:10px 0 0;border-top:1px solid #E5E5E5;font-family:${F};font-size:10px;line-height:15px;font-style:italic;color:#6B6B6B;${TSA}">This email and any files transmitted with it are confidential and intended solely for the use of the individual or entity to whom they are addressed. Please notify the sender immediately by e-mail if you have received this e-mail by mistake and delete this e-mail from your system. If you are not the intended recipient you are notified that disclosing, copying, distributing or taking any action in reliance on the contents of this information is strictly prohibited.</td></tr>
+        <tr><td style="padding:6px 0 0;font-family:${F};font-size:11px;line-height:16px;font-weight:bold;font-style:italic;color:#188A12;${TSA}">Please consider the environment before printing this email.&nbsp;&#127793;</td></tr>
       </table>
     </td>
   </tr>
@@ -353,22 +355,6 @@ function plain(v) {
   if (v.xmas) L.push('', 'Festive season closure: our offices will be closed from 11 December 2026 to 4 January 2027.');
   return L.join('\n');
 }
-let lastWidth = 0;
-function fit(force) {
-  const box = $('sig');
-  const w = box.parentElement.clientWidth;
-  if (!force && w === lastWidth) return;
-  lastWidth = w;
-  const t = box.firstElementChild;
-  if (!t) return;
-  t.style.zoom = '1';
-  const cs = getComputedStyle(box.parentElement);
-  const avail = w - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight);
-  const need = t.offsetWidth;
-  t.style.zoom = need > avail && avail > 0 ? String(Math.max(0.5, avail / need)) : '1';
-}
-const fitWatch = new ResizeObserver(() => fit(false));
-fitWatch.observe($('sig').parentElement);
 function render() {
   const v = values();
   const box = $('sig');
@@ -376,7 +362,6 @@ function render() {
   box.innerHTML = SIG(v, local);
   const newLogo = box.querySelector('img');
   if (oldLogo && newLogo && oldLogo.getAttribute('src') === newLogo.getAttribute('src')) newLogo.replaceWith(oldLogo);
-  fit(true);
   $('code').value = docHTML(v);
   $('barMode').textContent = 'Preview · ' + (v.xmas ? 'Christmas' : 'Regular');
   try { const s = {}; for (const k of KEYS) s[k] = $('f-' + k).value; localStorage.setItem(STORE, JSON.stringify(s)); } catch (e) {}
